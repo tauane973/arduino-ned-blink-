@@ -1,0 +1,21 @@
+#include <Servo.h>
+
+Servo meuServo; // Cria o objeto servo
+
+void setup() {
+  meuServo.attach(9); // Define o pino digital onde o servo está conectado (ex: pino 9)
+}
+
+void loop() {
+  // Gira o servo de 0 a 180 graus
+  for (int pos = 0; pos <= 180; pos++) {
+    meuServo.write(pos);   // Move o servo para a posição 'pos'
+    delay(15);             // Aguarda 15ms para o servo atingir a posição
+  }
+
+  // Gira o servo de 180 a 0 graus
+  for (int pos = 180; pos >= 90; pos--) {
+    meuServo.write(pos);
+    delay(15);
+  }
+}
